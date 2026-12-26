@@ -1,9 +1,13 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Invoice = require("../models/Invoice");
+const { protect } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 const AI_SERVICE_URL = (process.env.AI_SERVICE_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+
+// Require authentication for all invoice and insights endpoints.
+router.use(protect);
 
 // POST / - Create a new invoice
 router.post("/", async (req, res) => {
@@ -24,6 +28,7 @@ router.post("/", async (req, res) => {
     }
 
     const invoiceData = {
+      user: req.user._id,
       invoiceNumber,
       clientName,
       amount,
@@ -67,7 +72,7 @@ router.post("/", async (req, res) => {
 // GET / - Retrieve all invoices (newest first)
 router.get("/", async (req, res) => {
   try {
-    const invoices = await Invoice.find().sort({ createdAt: -1 });
+    const invoices = await Invoice.find({ user: req.user._id }).sort({ createdAt: -1 });
 
     return res.status(200).json({
       success: true,
@@ -88,7 +93,7 @@ router.get("/", async (req, res) => {
 // Registered before any /:id route so "insights" is not treated as an ID.
 router.get("/insights", async (req, res) => {
   try {
-    const invoices = await Invoice.find().sort({ createdAt: -1 }).lean();
+    const invoices = await Invoice.find({ user: req.user._id }).sort({ createdAt: -1 }).lean();
 
     const payload = {
       invoices: invoices.map((invoice) => ({
@@ -181,10 +186,14 @@ router.put("/:id", async (req, res) => {
       });
     }
 
-    const updatedInvoice = await Invoice.findByIdAndUpdate(id, updates, {
-      returnDocument: "after",
-      runValidators: true,
-    });
+    const updatedInvoice = await Invoice.findOneAndUpdate(
+      { _id: id, user: req.user._id },
+      updates,
+      {
+        returnDocument: "after",
+        runValidators: true,
+      }
+    );
 
     if (!updatedInvoice) {
       return res.status(404).json({
@@ -240,7 +249,10 @@ router.delete("/:id", async (req, res) => {
       });
     }
 
-    const deletedInvoice = await Invoice.findByIdAndDelete(id);
+    const deletedInvoice = await Invoice.findOneAndDelete({
+      _id: id,
+      user: req.user._id,
+    });
 
     if (!deletedInvoice) {
       return res.status(404).json({
