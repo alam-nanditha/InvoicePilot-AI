@@ -1,0 +1,7 @@
+backend/
+├── config/
+│   └── db.js
+├── node_modules/
+├── .env
+├── package.json
+└── server.js
