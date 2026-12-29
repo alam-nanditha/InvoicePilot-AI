@@ -2,7 +2,7 @@
 
 **Smart Invoice Management with AI-Powered Financial Insights**
 
-InvoicePilot-AI is a full-stack invoice management application designed to help users create, manage, and track invoices while gaining useful financial insights through AI-powered analysis.
+InvoicePilot-AI is a full-stack invoice management application designed to help users create, manage, edit, and track invoices while gaining useful financial insights through AI-powered analysis.
 
 ## 🌐 Live Demo
 
@@ -13,9 +13,11 @@ InvoicePilot-AI is a full-stack invoice management application designed to help 
 ## ✨ Features
 
 - **Secure Authentication:** User registration, login, JWT-based authentication, and protected routes.
-- **Invoice Management:** Create, view, and manage invoices.
+- **Invoice Management:** Create, view, edit, and manage invoices with an organized workflow.
+- **Edit Invoice:** Update invoice details, including client information, amount, due date, and payment status.
 - **Personalized Dashboard:** Monitor invoice activity and financial summaries.
 - **AI-Powered Insights:** Analyze invoice data to identify pending payments, overdue invoices, and upcoming cash flow.
+- **Payment Status Tracking:** Track invoices using Pending, Paid, and Overdue statuses.
 - **Settings & Profile:** Manage personal and business preferences.
 - **Data Isolation:** Users can access only their own invoices through authenticated backend queries.
 - **Responsive Interface:** Clean interface designed for different screen sizes.
@@ -115,7 +117,7 @@ npm run dev
 
 ### 4. Configure the AI Service
 
-Create and activate a Python virtual environment, then install dependencies:
+Create and activate a Python virtual environment:
 
 ```bash
 cd ai-service
@@ -150,7 +152,7 @@ Use `.env.example` files as configuration templates where available.
 
 ## 🎯 Project Objective
 
-The goal of InvoicePilot-AI is to simplify invoice management by combining secure full-stack application development with automated financial data analysis.
+The goal of InvoicePilot-AI is to simplify invoice management by combining secure full-stack application development with automated financial data analysis. It provides an organized platform for managing invoices, tracking payment statuses, and understanding invoice-related financial activity.
 
 ## 👩‍💻 Author
 
