@@ -64,6 +64,7 @@ function DashboardPage() {
   const workspaceInitials = getInitials(workspaceName);
 
   const [invoices, setInvoices] = useState([]);
+  const [invoiceSearchQuery, setInvoiceSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [insights, setInsights] = useState(null);
@@ -166,6 +167,25 @@ function DashboardPage() {
   const hasChartActivity = chartData.some(
     (month) => month.invoiceCount > 0
   );
+
+  // Filter recent invoices by invoice number, client name, or payment status.
+  const filteredInvoices = useMemo(() => {
+    const query = invoiceSearchQuery.trim().toLowerCase();
+
+    if (!query) return invoices;
+
+    return invoices.filter((invoice) => {
+      const invoiceNumber = String(invoice.invoiceNumber || "").toLowerCase();
+      const clientName = String(invoice.clientName || "").toLowerCase();
+      const status = String(invoice.status || "Pending").toLowerCase();
+
+      return (
+        invoiceNumber.includes(query) ||
+        clientName.includes(query) ||
+        status.includes(query)
+      );
+    });
+  }, [invoices, invoiceSearchQuery]);
 
   const handleLogout = () => {
     logout();
@@ -846,9 +866,17 @@ function DashboardPage() {
                 <p>Keep track of your latest transactions</p>
               </div>
 
-              <button className="view-all" type="button">
-                View all <ArrowUpRight size={15} />
-              </button>
+              <div style={invoiceSearchWrapperStyle}>
+                <Search size={16} aria-hidden="true" />
+                <input
+                  type="search"
+                  aria-label="Search invoices by invoice number, client, or status"
+                  placeholder="Search invoices..."
+                  value={invoiceSearchQuery}
+                  onChange={(event) => setInvoiceSearchQuery(event.target.value)}
+                  style={invoiceSearchInputStyle}
+                />
+              </div>
             </div>
 
             <div className="table-wrap">
@@ -904,8 +932,15 @@ function DashboardPage() {
                         add your first invoice.
                       </td>
                     </tr>
+                  ) : filteredInvoices.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} style={tableStateStyle}>
+                        No invoices match &quot;{invoiceSearchQuery}&quot;.
+                        Try another client name, invoice number, or status.
+                      </td>
+                    </tr>
                   ) : (
-                    invoices.map((invoice) => {
+                    filteredInvoices.map((invoice) => {
                       const status = invoice.status || "Pending";
                       const menuId =
                         invoice._id || invoice.invoiceNumber;
@@ -986,8 +1021,10 @@ function DashboardPage() {
                   ? "Loading invoices..."
                   : error
                     ? "Unable to load invoices"
-                    : `Showing ${invoices.length} ${invoices.length === 1 ? "invoice" : "invoices"
-                    }`}
+                    : invoiceSearchQuery.trim()
+                      ? `Showing ${filteredInvoices.length} of ${invoices.length} invoices`
+                      : `Showing ${invoices.length} ${invoices.length === 1 ? "invoice" : "invoices"
+                      }`}
               </span>
 
               <button type="button">
@@ -1903,6 +1940,29 @@ const formErrorStyle = {
 
 const formFieldStyle = {
   marginBottom: "18px",
+};
+
+// Recent invoice search styles
+const invoiceSearchWrapperStyle = {
+  display: "flex",
+  alignItems: "center",
+  gap: "8px",
+  width: "min(100%, 260px)",
+  padding: "9px 12px",
+  border: "1px solid #DDE5DE",
+  borderRadius: "8px",
+  background: "#FFFFFF",
+  color: "#89948D",
+};
+
+const invoiceSearchInputStyle = {
+  width: "100%",
+  minWidth: 0,
+  border: "none",
+  outline: "none",
+  background: "transparent",
+  color: "#263D32",
+  fontSize: "13px",
 };
 
 // Three-dot invoice menu styles
