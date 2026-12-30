@@ -1,28 +1,30 @@
 # InvoicePilot-AI
 
-**Smart Invoice Management with AI-Powered Financial Insights**
+**AI-Powered Invoice Management and Financial Insights Platform**
 
-InvoicePilot-AI is a full-stack invoice management application designed to help users create, manage, edit, and track invoices while gaining useful financial insights through AI-powered analysis.
+InvoicePilot-AI is a full-stack web application that simplifies invoice management through secure authentication, invoice tracking, and AI-powered financial analysis. It provides users with a centralized dashboard to manage invoices, monitor payment statuses, and gain insights into their financial activity.
 
-## 🌐 Live Demo
+## Live Application
 
-- **Frontend:** https://invoice-pilot-ai.vercel.app/
-- **Backend:** https://invoicepilot-backend-8ds8.onrender.com
-- **AI Service:** https://invoicepilot-ai-r64h.onrender.com
+| Component | Link |
+|---|---|
+| Frontend | https://invoice-pilot-ai.vercel.app/ |
+| Backend API | https://invoicepilot-backend-8ds8.onrender.com |
+| AI Service | https://invoicepilot-ai-r64h.onrender.com |
 
-## ✨ Features
+## Key Features
 
-- **Secure Authentication:** User registration, login, JWT-based authentication, and protected routes.
-- **Invoice Management:** Create, view, edit, and manage invoices with an organized workflow.
-- **Edit Invoice:** Update invoice details, including client information, amount, due date, and payment status.
-- **Personalized Dashboard:** Monitor invoice activity and financial summaries.
-- **AI-Powered Insights:** Analyze invoice data to identify pending payments, overdue invoices, and upcoming cash flow.
-- **Payment Status Tracking:** Track invoices using Pending, Paid, and Overdue statuses.
-- **Settings & Profile:** Manage personal and business preferences.
-- **Data Isolation:** Users can access only their own invoices through authenticated backend queries.
-- **Responsive Interface:** Clean interface designed for different screen sizes.
+- **Authentication and Authorization:** Secure registration and login using JWT authentication and bcrypt password hashing.
+- **Invoice Management:** Create, view, edit, and manage invoices.
+- **Invoice Search:** Search recent invoices using invoice numbers, client names, and payment statuses.
+- **Payment Tracking:** Monitor invoices through Pending, Paid, and Overdue statuses.
+- **Dashboard:** View financial summaries and invoice activity.
+- **AI-Powered Insights:** Analyze invoice information to identify outstanding payments and understand cash flow.
+- **Profile and Settings:** Manage user and business preferences.
+- **Data Isolation:** Restrict invoice access to authenticated users and their own records.
+- **Responsive Design:** Access the application through different screen sizes.
 
-## 🛠️ Tech Stack
+## Technology Stack
 
 | Layer | Technologies |
 |---|---|
@@ -32,10 +34,18 @@ InvoicePilot-AI is a full-stack invoice management application designed to help 
 | Database | MongoDB, Mongoose |
 | Authentication | JWT, bcrypt |
 | AI Service | Python, FastAPI |
-| Charts | Recharts |
+| Data Visualization | Recharts |
 | Deployment | Vercel, Render |
 
-## 🏗️ Project Architecture
+## System Architecture
+
+The application follows a modular architecture with three main components:
+
+1. **Frontend:** Handles the user interface, dashboard, and interactions.
+2. **Backend:** Manages authentication, invoice operations, API requests, and database communication.
+3. **AI Service:** Provides AI-powered analysis through a separate Python-based service.
+
+### Project Structure
 
 ```text
 InvoicePilot-AI/
@@ -45,8 +55,7 @@ InvoicePilot-AI/
 │   │   ├── components/
 │   │   ├── pages/
 │   │   ├── context/
-│   │   ├── services/
-│   │   └── ...
+│   │   └── services/
 │   └── package.json
 │
 ├── backend/
@@ -64,16 +73,23 @@ InvoicePilot-AI/
     └── requirements.txt
 ```
 
-## ⚙️ Getting Started
+## Getting Started
 
-### 1. Clone the repository
+### Prerequisites
+
+- Node.js and npm
+- Python
+- MongoDB database
+- Git
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/alam-nanditha/InvoicePilot-AI.git
 cd InvoicePilot-AI
 ```
 
-### 2. Configure the Backend
+### 2. Set Up the Backend
 
 ```bash
 cd backend
@@ -96,14 +112,16 @@ Start the backend:
 npm run dev
 ```
 
-### 3. Configure the Frontend
+### 3. Set Up the Frontend
+
+Open a separate terminal:
 
 ```bash
 cd frontend
 npm install
 ```
 
-Create a `.env` file:
+Create a `.env` file inside the frontend directory:
 
 ```env
 VITE_API_URL=http://localhost:5000
@@ -115,46 +133,55 @@ Start the frontend:
 npm run dev
 ```
 
-### 4. Configure the AI Service
+### 4. Set Up the AI Service
 
-Create and activate a Python virtual environment:
+Open another terminal:
 
 ```bash
 cd ai-service
 python -m venv .venv
 ```
 
-On Windows PowerShell:
+Activate the virtual environment on Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies and start the service:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+Start the AI service:
+
+```bash
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-## 🔐 Environment Variables
+## Environment Configuration
 
-Keep all credentials and connection strings in environment files. Never commit `.env` files or expose secrets in source code.
+Configure the required environment variables separately for each service.
 
-Use `.env.example` files as configuration templates where available.
+- Keep database credentials, JWT secrets, and other sensitive values in environment files.
+- Never commit `.env` files or expose credentials publicly.
+- Use example environment files as templates where available.
 
-## 🚀 Deployment
+## Deployment
 
-- Frontend deployed using Vercel.
-- Backend deployed using Render.
-- AI service deployed using Render.
-- MongoDB Atlas used for cloud database hosting.
+The application is deployed using:
 
-## 🎯 Project Objective
+- **Frontend:** Vercel
+- **Backend:** Render
+- **AI Service:** Render
+- **Database:** MongoDB Atlas
 
-The goal of InvoicePilot-AI is to simplify invoice management by combining secure full-stack application development with automated financial data analysis. It provides an organized platform for managing invoices, tracking payment statuses, and understanding invoice-related financial activity.
+## Project Objective
 
-## 👩‍💻 Author
+InvoicePilot-AI aims to make invoice management more organized and accessible by combining full-stack web development with AI-powered financial analysis. The project demonstrates the integration of frontend development, backend APIs, database management, authentication, and an independent AI service.
+
+## Author
 
 **Nanditha Alam**
 
@@ -162,27 +189,4 @@ GitHub: [alam-nanditha](https://github.com/alam-nanditha)
 
 ---
 
-*Built with React, Node.js, MongoDB, and Python.*
-### 🔎 Recent Invoice Search
-
-Easily find invoices from the dashboard using the Recent Invoices search feature.
-
-**Search supports:**
-- Client names
-- Invoice numbers
-- Invoice statuses (Paid, Pending, Overdue)
-- Case-insensitive matching
-- Helpful messages when no invoices match the search
-
-This makes invoice management faster and more convenient.
-## 🔄 Invoice Lifecycle
-
-InvoicePilot-AI supports the complete invoice management workflow:
-
-1. **Create:** Generate invoices by entering client and payment details.
-2. **Review:** View invoice information from the dashboard.
-3. **Update:** Edit invoice details whenever changes are required.
-4. **Track:** Monitor payment statuses such as Pending, Paid, and Overdue.
-5. **Analyze:** Use AI-powered insights to understand outstanding payments and cash flow patterns.
-
-This workflow helps keep invoice records organized and makes payment tracking easier.
+*Developed as a full-stack project using React, Node.js, MongoDB, and Python.*
