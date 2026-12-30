@@ -175,3 +175,14 @@ Easily find invoices from the dashboard using the Recent Invoices search feature
 - Helpful messages when no invoices match the search
 
 This makes invoice management faster and more convenient.
+## 🔄 Invoice Lifecycle
+
+InvoicePilot-AI supports the complete invoice management workflow:
+
+1. **Create:** Generate invoices by entering client and payment details.
+2. **Review:** View invoice information from the dashboard.
+3. **Update:** Edit invoice details whenever changes are required.
+4. **Track:** Monitor payment statuses such as Pending, Paid, and Overdue.
+5. **Analyze:** Use AI-powered insights to understand outstanding payments and cash flow patterns.
+
+This workflow helps keep invoice records organized and makes payment tracking easier.
