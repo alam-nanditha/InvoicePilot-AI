@@ -163,3 +163,15 @@ GitHub: [alam-nanditha](https://github.com/alam-nanditha)
 ---
 
 *Built with React, Node.js, MongoDB, and Python.*
+### 🔎 Recent Invoice Search
+
+Easily find invoices from the dashboard using the Recent Invoices search feature.
+
+**Search supports:**
+- Client names
+- Invoice numbers
+- Invoice statuses (Paid, Pending, Overdue)
+- Case-insensitive matching
+- Helpful messages when no invoices match the search
+
+This makes invoice management faster and more convenient.
