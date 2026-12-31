@@ -876,6 +876,26 @@ function DashboardPage() {
                   onChange={(event) => setInvoiceSearchQuery(event.target.value)}
                   style={invoiceSearchInputStyle}
                 />
+                {invoiceSearchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setInvoiceSearchQuery("")}
+                    aria-label="Clear invoice search"
+                    title="Clear search"
+                    style={{
+                      border: "none",
+                      background: "transparent",
+                      color: "#89948D",
+                      cursor: "pointer",
+                      padding: "2px 4px",
+                      fontSize: "18px",
+                      lineHeight: 1,
+                      flexShrink: 0,
+                    }}
+                  >
+                    ×
+                  </button>
+                )}
               </div>
             </div>
 
