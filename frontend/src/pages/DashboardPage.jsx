@@ -948,8 +948,52 @@ function DashboardPage() {
                   ) : invoices.length === 0 ? (
                     <tr>
                       <td colSpan={6} style={tableStateStyle}>
-                        No invoices found. Click &quot;Create Invoice&quot; to
-                        add your first invoice.
+                        <div
+                          style={{
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            gap: "10px",
+                            maxWidth: "320px",
+                            margin: "0 auto",
+                          }}
+                        >
+                          <div
+                            aria-hidden="true"
+                            style={{
+                              width: "46px",
+                              height: "46px",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              borderRadius: "14px",
+                              background: "#EAF2EC",
+                              color: "#39765A",
+                            }}
+                          >
+                            <FileText size={22} />
+                          </div>
+                          <strong style={{ color: "#315C49", fontSize: "14px" }}>
+                            No invoices yet
+                          </strong>
+                          <span>
+                            Create your first invoice to start tracking payments
+                            and viewing your business activity.
+                          </span>
+                          <button
+                            type="button"
+                            onClick={openInvoiceModal}
+                            style={{
+                              ...submitButtonStyle,
+                              flex: "none",
+                              padding: "9px 14px",
+                              fontSize: "12px",
+                              marginTop: "4px",
+                            }}
+                          >
+                            <Plus size={15} /> Create your first invoice
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ) : filteredInvoices.length === 0 ? (
